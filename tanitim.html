@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akıllı Durak – Tanıtım</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDEFF7;--fg:#0F1633;--mut:#5B6385;--ink:#0F1633;--night:#161F4D;--blue:#3347FF;--amber:#FFB020;--mint:#2BD38F;--coral:#FF5A5F;--fog:#F3F5FA;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0F26;--fg:#EEF0FA;--mut:#9AA3C7}}
+:root[data-theme="dark"]{--bg:#0A0F26;--fg:#EEF0FA;--mut:#9AA3C7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 16px 30px}
+h1{font-size:clamp(22px,3.6vw,30px);font-weight:800;margin:0;letter-spacing:-.02em}
+.sub{margin:4px 0 16px;color:var(--mut);font-size:14px}
+.stage{position:relative;background:#0F1633;color:#fff;border-radius:26px;padding:26px;display:grid;grid-template-columns:272px 1fr;gap:26px;overflow:hidden;align-items:center}
+@media(max-width:780px){.stage{grid-template-columns:1fr;padding:18px;justify-items:center}}
+/* phone */
+.phone{width:262px;height:528px;border-radius:40px;background:#04071a;padding:9px;box-shadow:0 0 0 2px #2A346F,0 30px 60px #0008}
+.scr{position:relative;height:100%;border-radius:32px;background:var(--fog);color:var(--ink);overflow:hidden}
+.sb{position:absolute;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:12px;font-weight:600;z-index:5}
+.sb i{width:64px;height:18px;border-radius:12px;background:#04071a;position:absolute;left:50%;top:8px;transform:translateX(-50%)}
+.pg{position:absolute;inset:0;padding:48px 18px 18px;opacity:0;transition:opacity .4s;pointer-events:none}
+.pg.on{opacity:1}
+.hi{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:0}
+.mut{color:#5B6385;font-size:12px}
+.near{margin-top:18px;background:#fff;border-radius:20px;padding:14px;box-shadow:0 6px 20px #1a2a6c14}
+.near b{font-size:16px}
+.lines{display:flex;gap:6px;margin-top:10px}
+.lines span{background:#E6E9F8;border-radius:10px;padding:5px 10px;font-weight:600;font-size:13px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:20px 18px 24px;box-shadow:0 -10px 30px #1a2a6c26;transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.9,.3,1)}
+.sheet.on{transform:none}
+.sheet b{font-size:19px;letter-spacing:-.01em;display:block;line-height:1.15}
+.btn{margin-top:16px;width:100%;border:0;border-radius:16px;background:var(--blue);color:#fff;font:700 16px/1 inherit;font-family:inherit;padding:15px;position:relative;transition:transform .15s}
+.btn.tap{transform:scale(.95);box-shadow:0 0 0 8px #3347ff33}
+.qh{display:flex;justify-content:space-between;align-items:center}
+.tag{font-weight:600;font-size:12px;background:#E6E9F8;border-radius:99px;padding:5px 11px}
+.lab{margin-top:26px;color:#5B6385;font-size:13px}
+.big{font-size:104px;font-weight:800;line-height:.95;letter-spacing:-.05em;color:var(--blue)}
+.row{display:flex;gap:5px;margin-top:14px;min-height:16px;flex-wrap:wrap}
+.row span{width:14px;height:14px;border-radius:50%;background:#C9CFEA;transition:.4s}
+.row span.me{background:var(--amber);box-shadow:0 0 0 3px #0F1633}
+.pill{margin-top:16px;border-radius:16px;padding:13px 14px;font-weight:600;font-size:14px;line-height:1.25;transition:background .4s,color .4s}
+.pill.blue{background:#E1E5FF;color:#1E2DB8}
+.pill.amber{background:#FFF0CF;color:#8A5A00}
+.pill.mint{background:#D3F7E7;color:#0B6B47}
+.kart{margin-top:12px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:11px 12px;font-size:13px;box-shadow:0 6px 20px #1a2a6c14;transition:box-shadow .4s}
+.kart.pulse{box-shadow:0 0 0 3px var(--blue)}
+.kart i{width:34px;height:22px;border-radius:5px;background:var(--night);display:block;flex:none}
+.small{margin-top:12px;font-size:11.5px;color:#5B6385;line-height:1.35}
+/* map */
+.map{position:relative;aspect-ratio:10/7;background:#1B2557;border-radius:20px;overflow:hidden;width:100%}
+.zone{position:absolute;left:6%;top:9%;width:88%;height:58%;border:2px dashed #5C6AB8;border-radius:16px;transition:.6s;font-size:12px;color:#8E99D6;padding:7px 12px}
+.zone.on{border-color:var(--mint);background:#2bd38f14;color:var(--mint)}
+.lane{position:absolute;left:14%;top:56%;width:64%;border-top:2px dashed #ffffff40}
+.road{position:absolute;left:0;right:0;bottom:0;height:22%;background:#0A0E22}
+.road::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed #FFB02066}
+.bus{position:absolute;bottom:4%;left:-62%;width:54%;height:15%;background:var(--amber);border-radius:10px;transition:left 1.7s cubic-bezier(.2,.8,.3,1);color:#0F1633;font-weight:800;font-size:15px;display:flex;align-items:center;padding-left:14px}
+.bus.in{left:36%}.bus.out{left:130%}.bus.nt{transition:none}
+.bus em{position:absolute;right:12px;top:-30px;background:#fff;color:#0F1633;border-radius:99px;padding:4px 11px;font-style:normal;font-size:12px;opacity:0;transition:.4s}
+.bus.in em{opacity:1}
+.board{position:absolute;right:3%;top:3%;background:#0A0E22;border-radius:10px;padding:7px 11px;font-size:11px;color:#9AA3C7;min-width:112px;border:1px solid #2A346F}
+.board b{display:block;font-size:18px;color:var(--mint);font-weight:800}
+.reader{position:absolute;left:80%;top:68%;width:26px;height:10px;margin-left:-13px;border-radius:4px;background:#2A346F;transition:.25s}
+.reader.ok{background:var(--mint);box-shadow:0 0 14px var(--mint)}
+.dot{position:absolute;width:19px;height:19px;margin:-9.5px 0 0 -9.5px;border-radius:50%;background:#fff;color:#0F1633;font-size:10px;font-weight:800;display:grid;place-items:center;transition:left .5s,top .5s,opacity .4s,transform .4s,box-shadow .4s}
+.dot.me{background:var(--amber)}
+.dot.call{box-shadow:0 0 0 3px var(--mint)}
+.dot.wait{box-shadow:0 0 0 3px var(--amber)}
+.dot.nt{transition:none}
+.dot.gone{opacity:0;transform:scale(.3)}
+/* caption + overlays */
+.cap{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;width:100%}
+.cap h2{margin:0;font-size:clamp(20px,3vw,27px);letter-spacing:-.02em;font-weight:800;max-width:24ch}
+.cap p{margin:6px 0 0;color:#AEB7DE;font-size:14px;max-width:52ch;line-height:1.4}
+.prog{display:flex;gap:6px;margin-top:12px}
+.prog span{width:42px;height:4px;border-radius:9px;background:#2A346F;transition:.4s}
+.prog span.on{background:var(--mint)}
+.re{font:600 14px inherit;font-family:inherit;color:#fff;background:#ffffff1a;border:0;border-radius:99px;padding:10px 18px;cursor:pointer}
+.re:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.ov{position:absolute;inset:0;background:#0F1633;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .7s;z-index:10}
+.ov.on{opacity:1}
+.ov h3{margin:0;font-size:clamp(42px,9vw,86px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.ov p{margin:14px 0 0;color:#AEB7DE;font-size:clamp(14px,2vw,18px);max-width:40ch;line-height:1.4}
+.ov .busmark{width:74px;height:30px;border-radius:9px;background:var(--amber);margin-bottom:22px}
+.ov small{margin-top:26px;color:#7F89BA;font-size:12px}
+.ov .re{margin-top:22px;pointer-events:auto}
+.note{margin-top:12px;font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Akıllı Durak</h1>
+  <p class="sub">Toplu taşıma durakları için kart bağlı sanal sıra sistemi. Prototip tanıtımı.</p>
+  <div class="stage">
+    <div class="phone"><div class="scr">
+      <div class="sb"><span>16:32</span><i></i><span>%78</span></div>
+      <div class="pg on" id="pH">
+        <p class="mut" style="margin:0">İyi akşamlar</p>
+        <p class="hi">Nereye gidiyoruz?</p>
+        <div class="near"><span class="mut">Yakınındaki durak</span><br><b>OSB Metro Durağı</b><div class="mut">120 m</div>
+          <div class="lines"><span>403</span><span>413</span><span>521</span></div></div>
+      </div>
+      <div class="pg" id="pP">
+        <p class="mut" style="margin:0">İyi akşamlar</p><p class="hi">Nereye gidiyoruz?</p>
+        <div class="sheet" id="sheet">
+          <b>OSB Metro Durağı’na geldin</b>
+          <p class="mut" style="margin:8px 0 0;font-size:13px">403 için sıraya girmek ister misin?</p>
+          <button class="btn" id="btn" type="button">Sıraya gir</button>
+          <div class="small" style="text-align:center">Konum yalnızca telefonunda karşılaştırılır.</div>
+        </div>
+      </div>
+      <div class="pg" id="pQ">
+        <div class="qh"><b style="font-size:15px">OSB Metro</b><span class="tag">403</span></div>
+        <div class="lab">Sıra numaran</div>
+        <div class="big" id="num">7</div>
+        <div class="row" id="row"></div>
+        <div class="pill blue" id="pill">Sıraya girdin.</div>
+        <div class="kart" id="kart"><i></i><span><b>EGO Kart •• 4821</b><br><span class="mut">Sıran bu karta bağlı</span></span></div>
+        <div class="small">Alandan çıkarsan 3 dakika içinde dönmen yeterli, sıran korunur.</div>
+      </div>
+    </div></div>
+
+    <div class="map" id="map">
+      <div class="zone" id="zone">Durak alanı</div>
+      <div class="lane"></div>
+      <div class="board">Çağrılan numaralar<b id="called">–</b></div>
+      <div class="road"></div>
+      <div class="reader" id="reader"></div>
+      <div class="bus" id="bus">403<em id="bcap">Boş yer 6</em></div>
+    </div>
+
+    <div class="cap">
+      <div><h2 id="t"></h2><p id="d"></p><div class="prog" id="prog"><span></span><span></span><span></span><span></span><span></span></div></div>
+      <button class="re" id="re" type="button">Baştan oynat</button>
+    </div>
+
+    <div class="ov on" id="intro"><div class="busmark"></div><h3>Sıra sende.</h3><p>Akıllı Durak, yoğun duraklarda erken gelenin hakkını korur.</p></div>
+    <div class="ov" id="end"><h3>Daha adil. Daha hızlı. Daha sakin.</h3><p>Kod yok, ek tarama yok. Sıran kartına bağlı, otobüsün boş yerine göre çağrılırsın.</p><small>Bu gösterim bir simülasyondur; gerçek yolcu verisi içermez.</small><button class="re" id="re2" type="button">Baştan oynat</button></div>
+  </div>
+  <p class="note">Ekran kaydı almak için “Baştan oynat”a basıp kaydı başlatabilirsiniz.</p>
+</div>
+<script>
+const $=s=>document.querySelector(s),N=10,ME=6,map=$('#map'),dots=[],T=[];
+for(let i=0;i<N;i++){const e=document.createElement('div');e.className='dot'+(i===ME?' me':'');map.appendChild(e);dots.push(e)}
+const put=(e,x,y)=>{e.style.left=x+'%';e.style.top=y+'%'},qx=k=>76-k*6.4,qy=56;
+let jit,q;
+const at=(ms,f)=>T.push(setTimeout(f,ms));
+const page=id=>['pH','pP','pQ'].forEach(p=>$('#'+p).classList.toggle('on',p===id||(id==='pP'&&p==='pP')));
+const scene=(n,t,d)=>{$('#t').textContent=t;$('#d').textContent=d;[...$('#prog').children].forEach((s,i)=>s.classList.toggle('on',i<=n))};
+const pill=(t,c)=>{const p=$('#pill');p.textContent=t;p.className='pill '+c};
+function chaos(){dots.forEach((e,i)=>{if(i===ME)put(e,40+Math.random()*10,62+Math.random()*4);else put(e,66+Math.random()*16,48+Math.random()*16)})}
+function renderQ(){q.forEach((idx,k)=>put(dots[idx],qx(k),qy));
+ $('#row').innerHTML=q.map(i=>`<span class="${i===ME?'me':''}"></span>`).join('');
+ const m=q.indexOf(ME);if(m>0)$('#ahead')&&0}
+function mark(cap){q.forEach((idx,k)=>{dots[idx].classList.toggle('call',k<cap);dots[idx].classList.toggle('wait',k>=cap)})}
+function clearMark(){dots.forEach(e=>e.classList.remove('call','wait'))}
+function boardOne(){const idx=q.shift(),e=dots[idx];put(e,80,78);e.classList.add('gone');
+ const r=$('#reader');r.classList.add('ok');setTimeout(()=>r.classList.remove('ok'),380);
+ renderQ();
+ if(idx===ME){$('#num').textContent='✓';pill('Biniş tamamlandı. İyi yolculuklar.','mint');$('#row').innerHTML=''}}
+function reset(){T.forEach(clearTimeout);T.length=0;clearInterval(jit);
+ ['bus'].forEach(i=>$('#'+i).className='bus');$('#zone').classList.remove('on');$('#sheet').classList.remove('on');$('#btn').classList.remove('tap');
+ $('#kart').classList.remove('pulse');$('#called').textContent='–';$('#bcap').textContent='Boş yer 6';$('#num').textContent='7';
+ pill('Sıraya girdin. Önünde 6 kişi var.','blue');page('pH');clearMark();
+ dots.forEach(e=>{e.classList.remove('gone');e.textContent=''});chaos();q=[...dots.keys()];
+ $('#intro').classList.add('on');$('#end').classList.remove('on')}
+function play(){reset();
+ at(3000,()=>{$('#intro').classList.remove('on');scene(0,'16:30. Otobüs yanaştı, sıra yok.','Erken gelen de geç gelen de aynı kalabalığın içinde. Herkes kapıya yığılıyor.');jit=setInterval(chaos,420)});
+ at(8400,()=>{clearInterval(jit);scene(1,'Durağa girince tek dokunuşla sıraya gir.','Konum telefonda karşılaştırılır; sunucuya yalnızca “alana girdi” bilgisi gider.');
+  dots.forEach(e=>{e.classList.add('nt');put(e,-6,25+Math.random()*28)});void map.offsetWidth;dots.forEach(e=>e.classList.remove('nt'));
+  $('#zone').classList.add('on');
+  dots.forEach((e,i)=>at(400+i*340,()=>{put(e,qx(i),qy);e.textContent=i+1;
+   if(i===ME){at(300,()=>{page('pP');$('#sheet').classList.add('on')});at(2100,()=>$('#btn').classList.add('tap'));
+    at(2700,()=>{$('#sheet').classList.remove('on');page('pQ');renderQ()})}}))});
+ at(14800,()=>{scene(2,'Sıran EGO kartına bağlı.','Ekstra kod ya da ek tarama yok. Binişte kartını okutman yeterli.');$('#kart').classList.add('pulse');$('#reader').classList.add('ok');setTimeout(()=>$('#reader').classList.remove('ok'),600)});
+ at(19200,()=>{scene(3,'Otobüsün boş yerine göre çağrılırsın.','Bu otobüste 6 yer var. İlk 6 kişi biner, yer bulamayanların sırası kaybolmaz.');$('#kart').classList.remove('pulse');
+  $('#bus').classList.add('in');at(1500,()=>{$('#called').textContent='1–6';mark(6);pill('Bu otobüste yer yok. Sıran korunuyor.','amber')});
+  for(let k=0;k<6;k++)at(3300+k*650,boardOne);
+  at(7600,()=>{$('#bus').classList.add('out');$('#called').textContent='–';clearMark()})});
+ at(28000,()=>{scene(4,'Sonraki otobüste ilk sen bin.','Erken gelenin hakkı korunur: kalan yolcular sırayla, önceliklerini kaybetmeden biner.');
+  pill('Sonraki otobüste ilk sen bineceksin.','amber');
+  const b=$('#bus');b.classList.add('nt');b.classList.remove('out');void b.offsetWidth;b.classList.remove('nt');$('#bcap').textContent='Boş yer 8';
+  at(300,()=>b.classList.add('in'));
+  at(2200,()=>{$('#called').textContent='7–10';mark(8);pill('Sıra sende. Kartını okut.','mint')});
+  for(let k=0;k<4;k++)at(4200+k*750,boardOne)});
+ at(35500,()=>$('#end').classList.add('on'))}
+$('#re').onclick=play;$('#re2').onclick=play;play();
+</script>
+</body>
+</html>
