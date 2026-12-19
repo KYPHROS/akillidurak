@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161F4D">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Akıllı Durak</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5FA;--fg:#0F1633;--mut:#5B6385;--panel:#fff;--line:#E1E5F5;--night:#161F4D;--blue:#3347FF;--amber:#FFB020;--mint:#18B879;--coral:#E5484D;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0F26;--fg:#EEF0FA;--mut:#9AA3C7;--panel:#141C42;--line:#26306A}}
+:root[data-theme="dark"]{--bg:#0A0F26;--fg:#EEF0FA;--mut:#9AA3C7;--panel:#141C42;--line:#26306A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif}
+.app{max-width:480px;margin:0 auto;padding:14px 14px 40px}
+.nav{display:none;align-items:center;gap:10px;margin-bottom:12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+h1{font-size:30px;letter-spacing:-.03em;font-weight:800;margin:10px 0 2px}
+h2{font-size:18px;margin:0 0 8px}
+.mut{color:var(--mut);font-size:13px;line-height:1.4}
+.panel{background:var(--panel);border-radius:20px;padding:16px;margin-top:12px;box-shadow:0 4px 18px #1a2a6c12}
+button{font:600 14px inherit;font-family:inherit;border:0;border-radius:14px;padding:12px 16px;background:var(--line);color:var(--fg);cursor:pointer}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.btn{background:var(--blue);color:#fff;width:100%;padding:15px;font-size:16px;margin-top:10px}
+.btn.mint{background:var(--mint)}.btn.amber{background:var(--amber);color:#0F1633}.btn.ghost{background:var(--line);color:var(--fg)}
+.menu{display:grid;gap:12px;margin-top:18px}
+.menu button{text-align:left;background:var(--panel);padding:18px;border-radius:20px;box-shadow:0 4px 18px #1a2a6c12}
+.menu b{display:block;font-size:19px;margin-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{padding:8px 13px;border-radius:99px}
+.chips button.sel{background:var(--night);color:#fff}
+.kart{display:flex;align-items:center;gap:12px;margin-top:6px}
+.kart i{width:38px;height:24px;border-radius:5px;background:var(--night);flex:none}
+.kart span{flex:1;font-size:14px}
+.lnk{background:none;padding:6px;color:var(--blue)}
+.pill{border-radius:16px;padding:13px 14px;font-weight:600;font-size:15px;line-height:1.3;margin-top:12px}
+.pill.blue{background:#E1E5FF;color:#1E2DB8}.pill.amber{background:#FFF0CF;color:#8A5A00}.pill.mint{background:#D3F7E7;color:#0B6B47}.pill.coral{background:#FFE0E1;color:#9B1C20}
+.big{font-size:112px;font-weight:800;letter-spacing:-.05em;line-height:.95;color:var(--blue);margin-top:6px}
+.row{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+.row span{width:13px;height:13px;border-radius:50%;background:var(--line)}
+.row span.me{background:var(--amber);box-shadow:0 0 0 3px var(--fg)}
+.board{background:#0A0E22;color:#fff;border-radius:20px;padding:18px;margin-top:12px}
+.board b{display:block;font-size:56px;color:var(--mint);letter-spacing:-.03em;line-height:1}
+.step{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px}
+.step div{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+.step button{width:42px;padding:8px}
+.li{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.li:last-child{border:0}
+.tg{font-size:11px;font-weight:600;border-radius:99px;padding:3px 9px;background:var(--line);margin-left:6px}
+.tg.m{background:#D3F7E7;color:#0B6B47}.tg.a{background:#FFF0CF;color:#8A5A00}
+.res{border-radius:24px;padding:30px 18px;text-align:center;margin-top:12px}
+.res b{font-size:34px;display:block;letter-spacing:-.02em}
+.res.ok{background:var(--mint);color:#04301E}.res.no{background:var(--coral);color:#fff}.res.idle{background:var(--panel);color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats div{background:var(--panel);border-radius:16px;padding:12px;text-align:center}
+.stats b{display:block;font-size:24px}
+.tapzone{border:2px dashed var(--blue);border-radius:24px;padding:26px 16px;text-align:center;margin-top:10px}
+.tapzone b{font-size:20px;display:block}
+.tapzone.on{border-style:solid;background:#3347ff14}
+input{font:600 20px inherit;font-family:inherit;letter-spacing:.2em;text-transform:uppercase;width:100%;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#0F1633;color:#fff;padding:11px 16px;border-radius:14px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;max-width:90%;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="nav" id="nav"><button type="button" onclick="location.hash=''">‹ Geri</button><span class="mut" id="ttl"></span></div>
+  <div id="app"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module">
+/* ====== FIREBASE AYARI ======
+   Boş bırakırsan uygulama "yerel modda" çalışır (veriler yalnızca bu telefonda).
+   Birden fazla telefonun ortak sırayı görmesi için Firebase Realtime Database
+   bilgilerini buraya yapıştır (KURULUM adımlarına bak). */
+const CFG={apiKey:"",authDomain:"",databaseURL:"",projectId:"",appId:""};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mem={};const store={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
+const cid=s=>String(s).replace(/[^A-Za-z0-9_-]/g,'-'),short=s=>s.slice(-6),HATS=['403','413','521'],NFC='NDEFReader' in window;
+const ids=b=>(b&&b.callIds)||[];
+let ip=null,DB=null,queue=[],state={},res=null,geoMsg='',nfcOn=false,unsub=[];
+let code=store.get('code')||'osb0',my={card:store.get('card'),hat:store.get('hat')||'403',inside:false,geoOn:store.get('geoOn')!=='0'},op={line:'403',cap:6};
+const V=()=>location.hash.slice(1),P=s=>'rooms/'+code+'/'+s,rad=()=>state.radius||40,tol=()=>state.tol||180;
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)};
+const run=async(f,...a)=>{try{await f(...a)}catch(e){toast((e&&e.message)||'İşlem başarısız')}};
+const waiting=l=>queue.filter(x=>x.status==='waiting'&&(!l||x.hat===l)).sort((a,b)=>a.joinedAt-b.joinedAt);
+const rankOf=x=>waiting(x.hat).findIndex(y=>y.id===x.id)+1;
+const saveState=p=>DB.update(P('state'),p);
+const dist=(a,b,c,d)=>{const R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const vib=p=>navigator.vibrate&&navigator.vibrate(p);
+
+/* ---- Veri katmanı: Firebase varsa bulut, yoksa yerel ---- */
+function localDB(){const subs=[],read=()=>{try{return JSON.parse(localStorage.getItem('akd')||'{}')}catch(e){return{}}},at=(t,p)=>p.split('/').reduce((a,k)=>a&&a[k],t);
+ const fire=()=>subs.forEach(s=>s.cb(at(read(),s.p)));
+ const put=(p,v)=>{const t=read(),k=p.split('/');let o=t;k.slice(0,-1).forEach(x=>o=o[x]=o[x]||{});v==null?delete o[k[k.length-1]]:o[k[k.length-1]]=v;localStorage.setItem('akd',JSON.stringify(t));fire()};
+ addEventListener('storage',e=>e.key==='akd'&&fire());
+ return{mode:'yerel',listen:(p,cb)=>{const s={p,cb};subs.push(s);cb(at(read(),p));return()=>subs.splice(subs.indexOf(s),1)},set:put,update:(p,v)=>Object.entries(v).forEach(([k,x])=>put(p+'/'+k,x)),remove:p=>put(p,null)}}
+async function initDB(){
+ if(CFG.databaseURL){try{const A='https://www.gstatic.com/firebasejs/10.12.2/',{initializeApp}=await import(A+'firebase-app.js'),{getDatabase,ref,onValue,set,update,remove}=await import(A+'firebase-database.js'),d=getDatabase(initializeApp(CFG));
+  DB={mode:'bulut',listen:(p,cb)=>onValue(ref(d,p),s=>cb(s.val())),set:(p,v)=>set(ref(d,p),v),update:(p,v)=>update(ref(d,p),v),remove:p=>remove(ref(d,p))};return}catch(e){toast('Firebase bağlanamadı, yerel moda geçildi')}}
+ DB=localDB()}
+function connect(){unsub.forEach(f=>f());unsub=[];queue=[];state={};res=null;gq=gs=0;if(!DB)return;
+ unsub.push(DB.listen(P('queue'),v=>{queue=Object.entries(v||{}).map(([id,x])=>({id,...x}));gq=1;render();maybePend()}),DB.listen(P('state'),v=>{state=v||{};gs=1;render();maybePend()}))}
+
+/* ---- Görünümler ---- */
+function home(){return `<h1>Akıllı Durak</h1><p class="mut">Kart okutarak sıraya gir. ${DB?(DB.mode==='bulut'?'Bulut bağlantısı hazır: tüm telefonlar aynı sırayı görür.':'Yerel mod: veriler yalnızca bu telefonda. Ortak sıra için Firebase ayarı gerekir.'):''}</p>
+<div class="panel"><span class="mut">Tanı: NFC ${NFC?'destekleniyor':'desteklenmiyor'} · Güvenli bağlantı (HTTPS) ${isSecureContext?'var':'yok'} · Mod: ${DB?DB.mode:'-'}</span></div><div class="panel"><span class="mut">Durak oturumu</span><div class="big" style="font-size:54px;letter-spacing:.12em">${esc(code.toUpperCase())}</div>
+<p class="mut" style="margin-top:8px">Aynı kodu kullanan telefonlar aynı durağı paylaşır.</p><input id="jc" maxlength="4" placeholder="KOD" autocomplete="off"><button class="btn ghost" type="button" onclick="joinCode()">Kodu değiştir</button></div>
+<div class="panel"><span class="mut">Karta yazılacak adres (NFC Tools &gt; Yaz &gt; Kayıt ekle &gt; URL/URI):</span><div style="font-weight:600;word-break:break-all;margin-top:6px">${/^https?:$/.test(location.protocol)?esc(location.origin+location.pathname)+'?kart=KART01':'<span style="color:#E5484D">Bu sayfa indirilmiş dosyadan açıldı, adres geçersiz. Önce GitHub adresinden (https://…github.io/…) aç, doğru adres orada görünür.</span>'}</div><p class="mut" style="margin:6px 0 0">NFC Tools’ta başına https:// iki kez yazma. Her kart için numarayı değiştir: KART02, KART03… Kartı okutunca bu adres açılır: yolcu telefonunda sıraya girer, terminal telefonunda biniş onaylanır.</p></div>
+<div class="menu"><button type="button" onclick="location.hash='yolcu'"><b>Yolcu</b><span class="mut">Kartını okut, sıraya gir, sıranı takip et.</span></button>
+<button type="button" onclick="location.hash='ekran'"><b>Durak ekranı ve yönetim</b><span class="mut">Otobüs geldi/kalktı, çağrılanlar, veriler.</span></button>
+<button type="button" onclick="location.hash='okuyucu'"><b>Otobüs terminali</b><span class="mut">Otobüs kapısı. Sıradaki kartı okutunca biniş onaylanır.</span></button></div>${ip?'<button class="btn amber" type="button" onclick="installApp()">Uygulamayı telefona yükle</button>':'<p class="mut" style="margin-top:14px">Telefona yüklemek için Chrome menüsünde (⋮) “Uygulamayı yükle” seçeneğini kullan.</p>'}`}
+
+function yolcu(){const me=queue.find(x=>x.id===my.card),b=state.bus;let h='<h2>Yolcu</h2><p class="mut">Bu ekran açıkken okutulan kart <b>sıraya girer</b>.</p>';
+ if(!me){
+  h+=`<div class="panel"><b>Hat</b><div class="chips">`+HATS.map(x=>`<button type="button" class="${my.hat===x?'sel':''}" onclick="setHat('${x}')">${x}</button>`).join('')+`</div></div>`;
+  h+=`<div class="tapzone ${nfcOn?'on':''}"><b>${nfcOn?'Kartını telefonun arkasına yaklaştır':'Kartını okutarak sıraya gir'}</b><p class="mut">${NFC?'Düğmeye bas, sonra kartı telefonun arka üst kısmına dokundur.':'Bu tarayıcı NFC okumayı desteklemiyor (Android’de Chrome gerekir). Aşağıdan demo kart seç.'}</p>
+  ${NFC?`<button class="btn" type="button" onclick="run(scanJoin)">${nfcOn?'NFC açık, kart bekleniyor…':'Kart okut'}</button>`:''}</div>`;
+  h+=`<div class="panel"><b>Konum</b><p class="mut">${!my.geoOn?'Konum doğrulaması kapalı (demo).':state.center?(my.inside?'Durak alanındasın.':'Durak alanı dışındasın. ')+esc(geoMsg):'Durak konumu ayarlanmamış, doğrulama yapılmıyor.'}</p>
+  <div class="chips"><button type="button" onclick="geo()">Konumumu kullan</button><button type="button" onclick="sim()">${my.inside?'Simüle: alandan çık':'Simüle: alana gir'}</button><button type="button" onclick="toggleGeo()">Doğrulama: ${my.geoOn?'açık':'kapalı'}</button></div></div>`;
+  h+=`<div class="panel"><b>NFC yoksa demo kart</b><div class="chips">`+Array.from({length:8},(_,i)=>`<button type="button" ${queue.some(x=>x.id==='DEMO-'+(i+1))?'disabled':''} onclick="run(demoJoin,'DEMO-${i+1}')">Demo ${i+1}</button>`).join('')+`</div></div>`}
+ else if(me.status==='boarded')h+=`<div class="panel"><div class="big" style="font-size:80px">✓</div><div class="pill mint">Biniş tamamlandı. İyi yolculuklar.</div><button class="btn ghost" type="button" onclick="run(leave)">Yeni yolculuk</button></div>`;
+ else{const r=rankOf(me),call=b&&b.active&&b.line===me.hat&&ids(b).includes(me.id),miss=b&&b.active&&b.line===me.hat&&!call;
+  h+=`<div class="panel"><div class="kart"><i></i><span><b>Kart ••${esc(short(me.id))}</b><br><span class="mut">Hat ${esc(me.hat)}, sıran bu karta bağlı</span></span></div><span class="mut">Sıra numaran</span><div class="big">${r}</div><div class="row">${waiting(me.hat).map(x=>`<span class="${x.id===me.id?'me':''}"></span>`).join('')}</div>`;
+  if(me.outsideSince){const k=Math.max(0,tol()-Math.floor((Date.now()-me.outsideSince)/1000));h+=`<div class="pill coral">Alan dışındasın. ${k} sn içinde dönmezsen sıran düşer.</div>`}
+  else if(call)h+=`<div class="pill mint">Sıra sende. Kartını okut.</div>`;
+  else if(miss)h+=`<div class="pill amber">Bu otobüste yer yok. Sıran korunuyor.</div>`;
+  else if(me.missed>0)h+=`<div class="pill amber">Öncelikli yolcusun. Kaçırılan otobüs: ${me.missed}.</div>`;
+  else h+=`<div class="pill blue">Sıradasın. Önünde ${r-1} kişi var.</div>`;
+  h+=`<button class="btn ghost" type="button" onclick="run(leave)">Sıradan çık</button></div>`}
+ return h}
+
+function ekran(){const b=state.bus,w=waiting(op.line),boarded=queue.filter(x=>x.status==='boarded');
+ const avg=boarded.length?Math.round(boarded.reduce((s,x)=>s+(x.boardedAt-x.joinedAt),0)/boarded.length/1000):0;
+ let h=`<h2>Durak ekranı</h2><div class="board"><span style="color:#9AA3C7;font-size:13px">Çağrılan numaralar${b&&b.active?' · hat '+esc(b.line):''}</span><b>${b&&b.active&&ids(b).length?'1–'+ids(b).length:'–'}</b></div>`;
+ h+=`<div class="stats"><div><b>${waiting().length}</b><span class="mut">Bekleyen</span></div><div><b>${boarded.length}</b><span class="mut">Binen</span></div><div><b>${avg} sn</b><span class="mut">Ort. bekleme</span></div></div>`;
+ h+=`<div class="panel"><b>Otobüs</b><div class="chips">`+HATS.map(x=>`<button type="button" class="${op.line===x?'sel':''}" onclick="op.line='${x}';render()">${x}</button>`).join('')+`</div>
+ <div class="step"><span class="mut">Boş yer</span><div><button type="button" onclick="op.cap=Math.max(1,op.cap-1);render()">−</button>${op.cap}<button type="button" onclick="op.cap=Math.min(40,op.cap+1);render()">+</button></div></div>
+ <button class="btn amber" type="button" onclick="run(busArrive)">Otobüs geldi</button><button class="btn ghost" type="button" onclick="run(busLeave)">Otobüs kalktı</button></div>`;
+ h+=`<div class="panel"><b>Sıra (${esc(op.line)})</b>`+(w.length?w.slice(0,12).map((x,i)=>`<div class="li"><span><b>${i+1}</b> &nbsp;Kart ••${esc(short(x.id))}${b&&b.active&&ids(b).includes(x.id)?'<span class="tg m">çağrıldı</span>':''}${x.missed>0?'<span class="tg a">öncelikli</span>':''}</span></div>`).join(''):'<p class="mut">Sırada kimse yok.</p>')+`</div>`;
+ h+=`<div class="panel"><b>Kurulum</b><p class="mut">${state.center?'Durak konumu ayarlı.':'Durak konumu henüz ayarlanmadı.'} Duraktayken telefonla sabitle.</p>
+ <button class="btn ghost" type="button" onclick="run(setCenter)">Durağı buraya sabitle</button>
+ <div class="step"><span class="mut">Alan yarıçapı</span><div><button type="button" onclick="run(saveState,{radius:Math.max(10,rad()-10)})">−</button>${rad()} m<button type="button" onclick="run(saveState,{radius:rad()+10})">+</button></div></div>
+ <div class="step"><span class="mut">Tolerans</span><div><button type="button" onclick="run(saveState,{tol:Math.max(10,tol()-30)})">−</button>${tol()} sn<button type="button" onclick="run(saveState,{tol:tol()+30})">+</button></div></div></div>`;
+ h+=`<div class="panel"><b>Deney ve veri</b><div class="chips"><button type="button" onclick="run(addDemo)">+5 örnek yolcu</button><button type="button" onclick="run(csv)">CSV indir</button><button type="button" onclick="run(resetAll)">Sıfırla</button></div></div>`;
+ return h}
+
+function okuyucu(){const b=state.bus,act=b&&b.active,list=waiting(b&&b.line),left=act?list.filter(x=>ids(b).includes(x.id)).length:0,boarded=queue.filter(x=>x.status==='boarded').length;
+ let h=`<h2>Otobüs terminali</h2><p class="mut">Bu ekran açıkken okutulan kart <b>biniş için kontrol edilir</b>, sıraya girmez.</p><div class="res ${res?res.c:'idle'}"><b>${esc(res?res.t:(act?'Kartı okutun':'Çağrı yok'))}</b>${esc(res?res.s:(act?'Hat '+b.line+' · çağrılıp henüz binmeyen: '+left:'Aşağıdan otobüsü çağırın.'))}</div>`;
+ h+=NFC?`<button class="btn ${nfcOn?'mint':''}" type="button" onclick="run(nfcRead)">${nfcOn?'NFC açık. Kartı telefonun arkasına yaklaştır.':'Kart okumayı başlat'}</button>`:`<p class="mut">Bu cihaz NFC okumayı desteklemiyor (Android Chrome gerekir). Aşağıdaki demo kartları kullan.</p>`;
+ h+=`<p class="mut">NFC: ${nfcOn?'dinleniyor':'kapalı'}${lastNfc?' · '+esc(lastNfc):''}</p>`;
+ h+=`<div class="stats"><div><b>${left}</b><span class="mut">Binmesi beklenen</span></div><div><b>${boarded}</b><span class="mut">Binen</span></div><div><b>${waiting().length}</b><span class="mut">Bekleyen</span></div></div>`;
+ h+=`<div class="panel"><b>Otobüs</b><div class="chips">`+HATS.map(x=>`<button type="button" class="${op.line===x?'sel':''}" onclick="op.line='${x}';render()">${x}</button>`).join('')+`</div>
+ <div class="step"><span class="mut">Boş yer</span><div><button type="button" onclick="op.cap=Math.max(1,op.cap-1);render()">−</button>${op.cap}<button type="button" onclick="op.cap=Math.min(40,op.cap+1);render()">+</button></div></div>
+ <button class="btn amber" type="button" onclick="run(busArrive)">Otobüs geldi, çağır</button><button class="btn ghost" type="button" onclick="run(busLeave)">Otobüs kalktı</button></div>`;
+ h+=`<div class="panel"><b>Demo okutma</b><p class="mut">NFC yoksa: bekleyen yolcunun kartını okutmuş say.</p><div class="chips">`+list.slice(0,10).map((x,i)=>`<button type="button" onclick="run(tap,'${esc(x.id)}')">••${esc(short(x.id))} (sıra ${i+1})</button>`).join('')+`<button type="button" onclick="run(tap,'KAYITSIZ-0000')">Kayıtsız kart</button></div></div>`;
+ return h}
+
+function render(){if(document.activeElement&&document.activeElement.id==='jc')return;const v=V();if(document.visibilityState==='visible'){if(v==='okuyucu')store.set('rol','terminal');else if(v==='yolcu')store.set('rol','yolcu')}
+ $('#app').innerHTML=v==='yolcu'?yolcu():v==='ekran'?ekran():v==='okuyucu'?okuyucu():home();
+ $('#nav').style.display=v?'flex':'none';$('#ttl').textContent='OSB Metro · Oturum '+code.toUpperCase()}
+addEventListener('hashchange',render);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')render()});
+
+/* ---- İşlemler ---- */
+const w=o=>Object.assign(window,o);
+let rdr=null,cbk=null,lastNfc='',pend=null,gq=0,gs=0;
+const maybePend=()=>{if(pend&&gq&&gs){const id=pend;pend=null;run(window.urlCard,id)}};
+async function nfc(cb){if(!NFC)throw Error('Bu tarayıcı NFC desteklemiyor. Android’de Chrome kullan.');cbk=cb;
+ if(!rdr){const r=new NDEFReader();
+  try{await r.scan()}catch(e){nfcOn=false;render();throw Error(e.name==='NotAllowedError'?'NFC izni verilmedi. Chrome’da adres çubuğundaki ayarlardan NFC’ye izin ver.':e.name==='NotSupportedError'?'NFC kapalı ya da desteklenmiyor. Telefon ayarlarından NFC’yi aç.':(e.message||'NFC başlatılamadı'))}
+  r.onreading=e=>{lastNfc='kart okundu ••'+short(cid(e.serialNumber||'?'));cbk&&cbk(cid(e.serialNumber||''))};
+  r.onreadingerror=()=>{lastNfc='kart algılandı ama okunamadı';toast('Kart algılandı ama okunamadı. Bu kart türü Web NFC ile desteklenmiyor olabilir.');render()};
+  rdr=r}
+ nfcOn=true;try{navigator.wakeLock&&navigator.wakeLock.request('screen')}catch(e){}render();toast('Kartını telefonun arkasına yaklaştır')}
+let rt;const beep=ok=>{try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=ok?880:220;g.gain.value=.15;o.start();o.stop(a.currentTime+(ok?.15:.4))}catch(e){}};
+const allowed=()=>!my.geoOn||!state.center||my.inside;
+async function tryJoin(id){my.card=id;store.set('card',id);const x=queue.find(q=>q.id===id);
+ if(x&&x.status==='waiting'){toast('Zaten sıradasın');return}
+ if(!allowed()){toast('Durak alanında değilsin');render();return}
+ await DB.set(P('queue/'+id),{card:id,hat:my.hat,status:'waiting',joinedAt:Date.now(),missed:0});vib(80);toast('Sıraya girdin ✓')}
+w({run,render,op,saveState,rad,tol,
+ setHat(h){my.hat=h;store.set('hat',h);render()},
+ scanJoin:()=>nfc(id=>{if(!id)return toast('Kart numarası okunamadı');run(tryJoin,id)}),
+ demoJoin:id=>tryJoin(id),
+ nfcRead:()=>nfc(id=>{if(!id)return toast('Kart numarası okunamadı');run(tap,id)}),
+ toggleGeo(){my.geoOn=!my.geoOn;store.set('geoOn',my.geoOn?'1':'0');render()},
+ sim(){setInside(!my.inside)},
+ geo(){if(!navigator.geolocation){geoMsg='Bu cihazda konum yok.';return render()}
+  navigator.geolocation.watchPosition(p=>{if(!state.center){geoMsg='Durak konumu ayarlanmamış.';return render()}
+   const d=Math.round(dist(p.coords.latitude,p.coords.longitude,state.center.lat,state.center.lng));geoMsg='Duraktan '+d+' m uzaktasın.';setInside(d<=rad())},()=>{geoMsg='Konum izni verilmedi.';render()},{enableHighAccuracy:true})},
+ leave:()=>{const id=my.card;return DB.remove(P('queue/'+id))},
+ busArrive:async()=>{const l=waiting(op.line).slice(0,op.cap);await saveState({bus:{active:true,line:op.line,capacity:op.cap,callIds:l.map(x=>x.id),at:Date.now()}});toast(l.length+' yolcu çağrıldı')},
+ busLeave:async()=>{const b=state.bus;if(!b)return;const c=new Set(ids(b));
+  await Promise.all(waiting(b.line).filter(x=>!c.has(x.id)).map(x=>DB.update(P('queue/'+x.id),{missed:(x.missed||0)+1})));await DB.update(P('state/bus'),{active:false})},
+ setCenter:()=>new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ok(saveState({center:{lat:p.coords.latitude,lng:p.coords.longitude}}).then(()=>toast('Durak konumu kaydedildi'))),()=>no(Error('Konum izni verilmedi')),{enableHighAccuracy:true}):no(Error('Bu cihazda konum yok'))),
+ addDemo:async()=>{const n=queue.filter(x=>x.demo).length;await Promise.all(Array.from({length:5},(_,i)=>DB.set(P('queue/ORN-'+(n+i+1)),{card:'ORN-'+(n+i+1),hat:op.line,status:'waiting',joinedAt:Date.now()+i,missed:0,demo:true})))},
+ resetAll:async()=>{await DB.remove(P('queue'));await DB.update(P('state'),{bus:null});res=null},
+ csv:()=>{const rows=['kart,hat,katilim,binis,bekleme_sn,kacirilan_otobus',...queue.map(x=>[x.id,x.hat,new Date(x.joinedAt).toISOString(),x.boardedAt?new Date(x.boardedAt).toISOString():'',x.boardedAt?Math.round((x.boardedAt-x.joinedAt)/1000):'',x.missed||0].join(','))];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='akilli-durak-veri.csv';a.click()},
+ joinCode(){const c=(($('#jc')||{}).value||'').toLowerCase().trim();if(!/^[a-z0-9]{4}$/.test(c))return toast('Kod 4 karakter olmalı');code=c;store.set('code',c);connect();document.activeElement.blur();render();toast('Oturum: '+c.toUpperCase())},
+ tap:async id=>{const x=queue.find(q=>q.id===id),b=state.bus;let ok=false;
+  if(!b||!b.active)res={c:'no',t:'Çağrı yok',s:'Şu an otobüs çağrısı açık değil.'};
+  else if(!x)res={c:'no',t:'Kayıt yok',s:'Bu kart sırada değil.'};
+  else if(x.status!=='waiting')res={c:'no',t:'Zaten bindi',s:'Bu kart daha önce okutuldu.'};
+  else if(x.hat!==b.line)res={c:'no',t:'Yanlış hat',s:'Bu yolcu '+x.hat+' için sırada.'};
+  else if(!ids(b).includes(x.id))res={c:'no',t:'Sıran henüz gelmedi',s:'Sıra '+rankOf(x)+'. Bu otobüste '+b.capacity+' yer var.'};
+  else{res={c:'ok',t:'Binebilirsin',s:'Sıra '+rankOf(x)+' · Kart ••'+short(x.id)};ok=true;await DB.update(P('queue/'+x.id),{status:'boarded',boardedAt:Date.now()})}
+  vib(ok?80:[60,40,60]);beep(ok);clearTimeout(rt);rt=setTimeout(()=>{res=null;render()},3500);render()}});
+function setInside(v){my.inside=v;const me=queue.find(x=>x.id===my.card);
+ if(DB&&me&&me.status==='waiting'){if(v&&me.outsideSince)run(()=>DB.update(P('queue/'+me.id),{outsideSince:null}));if(!v&&!me.outsideSince)run(()=>DB.update(P('queue/'+me.id),{outsideSince:Date.now()}))}render()}
+
+setInterval(()=>{if(!DB)return;const v=V();if(v==='yolcu')render();
+ if(v==='ekran')queue.filter(x=>x.status==='waiting'&&x.outsideSince&&Date.now()-x.outsideSince>tol()*1000).forEach(x=>run(()=>DB.remove(P('queue/'+x.id))))},1000);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;render()});
+w({installApp:()=>ip&&ip.prompt()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+{const k=new URLSearchParams(location.search).get('kart');if(k){pend=cid(k);history.replaceState(null,'',location.pathname+location.hash)}}
+w({urlCard:async id=>{if(store.get('rol')==='terminal'){location.hash='okuyucu';await window.tap(id)}else{location.hash='yolcu';await tryJoin(id)}}});
+render();initDB().then(()=>{connect();render()});
+</script>
+</body>
+</html>
