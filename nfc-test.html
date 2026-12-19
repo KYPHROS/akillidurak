@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NFC Test</title>
+<style>
+:root{--bg:#F3F5FA;--fg:#0F1633;--mut:#5B6385;--panel:#fff;--line:#E1E5F5;--blue:#3347FF;--mint:#18B879;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0F26;--fg:#EEF0FA;--mut:#9AA3C7;--panel:#141C42;--line:#26306A}}
+:root[data-theme="dark"]{--bg:#0A0F26;--fg:#EEF0FA;--mut:#9AA3C7;--panel:#141C42;--line:#26306A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.app{max-width:480px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:6px 0 4px}
+.mut{color:var(--mut);font-size:13px;line-height:1.4}
+.panel{background:var(--panel);border-radius:18px;padding:14px;margin-top:12px}
+.info div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.info div:last-child{border:0}
+.info b{text-align:right;word-break:break-word}
+button{font:600 16px inherit;font-family:inherit;width:100%;border:0;border-radius:14px;padding:15px;margin-top:10px;background:var(--blue);color:#fff}
+button.w{background:var(--mint);color:#04301E}
+button:focus-visible{outline:3px solid #FFB020;outline-offset:2px}
+#log div{font:13px/1.4 ui-monospace,Menlo,monospace;padding:5px 0;border-bottom:1px solid var(--line);word-break:break-word}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>NFC test sayfası</h1>
+  <p class="mut">Önce aşağıdaki bilgileri, sonra adımları sırayla dene. Sonucu ekran görüntüsüyle gönder.</p>
+  <div class="panel info" id="info"></div>
+  <button class="w" type="button" id="bw">1. Karta yaz (etiketi NDEF biçimle)</button>
+  <button type="button" id="bs">2. Dinlemeyi başlat</button>
+  <div class="panel"><b>Kayıt</b><div id="log"><div>Henüz bir şey olmadı.</div></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),L=$('#log');
+const log=m=>{const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString('tr')+'  '+m;if(L.firstChild&&L.firstChild.textContent==='Henüz bir şey olmadı.')L.innerHTML='';L.prepend(d)};
+const ua=navigator.userAgent,ch=/Chrome\/(\d+)/.exec(ua);
+const row=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;
+const flag=/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\//.test(ua)?'uygulama içi tarayıcı (Chrome kullan)':/MiuiBrowser|XiaoMi/.test(ua)?'Mi Tarayıcı (Chrome kullan)':ch?'Chrome '+ch[1]:'bilinmiyor';
+const inf=[row('Tarayıcı',flag),row('NDEFReader var mı',('NDEFReader' in window)?'evet':'HAYIR'),row('HTTPS (güvenli)',isSecureContext?'evet':'HAYIR'),row('Sayfa adresi',location.protocol)];
+$('#info').innerHTML=inf.join('');
+navigator.permissions&&navigator.permissions.query({name:'nfc'}).then(r=>{$('#info').insertAdjacentHTML('beforeend',row('NFC izni',r.state));r.onchange=()=>log('NFC izni: '+r.state)}).catch(()=>{});
+let ctl=null;
+$('#bs').onclick=async()=>{
+ if(!('NDEFReader' in window))return log('HATA: Bu tarayıcıda NDEFReader yok. Chrome ile aç.');
+ try{ctl&&ctl.abort();ctl=new AbortController();const r=new NDEFReader();
+  r.onreading=e=>log('OKUNDU. Seri no: '+(e.serialNumber||'(yok)')+' · kayıt sayısı: '+e.message.records.length);
+  r.onreadingerror=()=>log('Etiket algılandı ama okunamadı (tür/biçim desteklenmiyor).');
+  await r.scan({signal:ctl.signal});log('Dinleme BAŞLADI. Şimdi etiketi telefonun arkasına yaklaştır.')}
+ catch(e){log('HATA '+e.name+': '+e.message)}};
+$('#bw').onclick=async()=>{
+ if(!('NDEFReader' in window))return log('HATA: Bu tarayıcıda NDEFReader yok. Chrome ile aç.');
+ try{ctl&&ctl.abort();const r=new NDEFReader();log('Yazma bekleniyor. Etiketi telefonun arkasına yaklaştır ve tut.');
+  await r.write({records:[{recordType:'text',data:'akilli-durak'}]});
+  log('YAZILDI. Etiket artık NDEF biçimli. Şimdi 2. düğmeye bas ve tekrar okut.')}
+ catch(e){log('YAZMA HATASI '+e.name+': '+e.message)}};
+</script>
+</body>
+</html>
